@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1f3a2e;
+  --color-charcoal: #1c1f1d;
+  --color-sage: #9caf97;
+  --color-cream: #f3eddd;
+  --color-beige: #e4d8bd;
+  --color-gold: #b89b5e;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+}
+
+body { @apply bg-charcoal text-cream font-sans antialiased; }
+h1, h2, h3 { @apply font-extrabold tracking-tight; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+
+@utility btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm px-5 py-2 font-semibold transition-colors; }
+@utility btn-gold { @apply btn bg-gold text-charcoal hover:bg-cream; }
+@utility btn-line { @apply btn border border-current hover:bg-gold/20; }
+@utility paper { @apply rounded-sm bg-cream p-6 text-charcoal shadow-xl shadow-black/30 sm:p-8; }
+@utility label { @apply font-mono text-sm; }
+
+dialog { margin: auto; max-height: 90dvh; width: min(92vw, 56rem); }
+dialog::backdrop { background: rgb(0 0 0 / 0.75); }
+body:has(dialog[open]) { overflow: hidden; }
+
+.folder { animation: open 0.7s ease-out both; transform-origin: top; }
+@keyframes open { from { opacity: 0; transform: perspective(900px) rotateX(-35deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.folder-front { background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / .025) 0 1px, transparent 1px 3px); box-shadow: 0 -3px 8px rgb(0 0 0 / .2); }
